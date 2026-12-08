@@ -317,8 +317,6 @@ def card_kb(c: dict, bot_username: str):
                          btn(t("ov_results_btn"), f"ovres:{c['id']}", "primary")])
             if bot_username:
                 rows.append([urlbtn(t("ov_link_btn"), f"https://t.me/{bot_username}?start=link_{c['id']}", "success")])
-            for ch in all_forced(c):
-                rows.append([urlbtn(channels.label(ch), channels.url(ch), "primary")])
         return kb(rows) if rows else None
 
     if c["status"] == "active":
@@ -327,8 +325,6 @@ def card_kb(c: dict, bot_username: str):
             rows.append([btn(lbl, f"cjoin:{c['id']}", "success")])
         if bot_username:
             rows.append([urlbtn(lbl, f"https://t.me/{bot_username}?start=join_{c['id']}", "success")])
-    for ch in all_forced(c):
-        rows.append([urlbtn(channels.label(ch), channels.url(ch), "primary")])
     return kb(rows) if rows else None
 
 
